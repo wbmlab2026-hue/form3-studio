@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORM³ · Narrative UI Workbench</title>
+<link rel="stylesheet" href="styles.css">
+<header class="bar">
+  <strong>FORM<sup>3</sup></strong><span>Narrative UI Workbench</span>
+  <small><a href="index.html" style="color:inherit;text-decoration:none">中文</a> · Local</small>
+  <button id="undo" title="Undo Ctrl / ⌘ Z">↶ Undo</button><button id="redo" title="Redo Ctrl / ⌘ Shift Z">↷ Redo</button>
+</header>
+<main>
+  <div class="canvas">
+    <nav>
+      <b><i></i>Live Preview</b>
+      <div class="seg" id="layout"><button data-v="single">Single Col</button><button data-v="dual">Dual Deck</button></div>
+      <div class="seg" id="size"><button data-v="wide"><i class="desktop"></i>Desktop</button><button data-v="mobile"><i class="phone"></i>390 × 844</button></div>
+    </nav>
+    <div id="viewport"><article id="page"></article></div>
+  </div>
+  <aside>
+    <section><h2>Theme Architecture <em>01 / THEME</em></h2>
+      <div id="theme">
+        <button data-v="song"><span>雾<sup>卷</sup></span>Song Folio</button>
+        <button data-v="swiss"><span>Aa<i></i></span>Swiss Grid</button>
+        <button data-v="sonar"><span>⊕</span>Sonar HUD</button>
+      </div>
+    </section>
+    <section><h2>World JSON <em>02 / DATA</em></h2>
+      <div id="preset" class="seg"><button data-v="normal">Standard</button><button data-v="stress">Stress QA</button></div>
+      <details><summary>Edit JSON <code>{ }</code></summary><textarea id="json" spellcheck="false" aria-label="World JSON"></textarea><output id="valid"></output></details>
+    </section>
+    <section><h2>Surgical Patch <em>03 / PATCH</em></h2>
+      <form><input aria-label="Patch command" placeholder="e.g. enlarge dialogue, hide inventory"><button aria-label="Apply patch">↑</button></form>
+      <output id="hint"></output><div id="commands"></div>
+    </section>
+    <section><h2>Region Fingerprint <em>04 / AUDIT</em></h2>
+      <output id="report" aria-live="polite"></output>
+      <div id="hashes"></div>
+      <button id="test">▷　Self-Test: 8 Isolated Edits + 2 Undos</button>
+      <output id="result" aria-live="polite"></output>
+    </section>
+  </aside>
+</main>
+<footer>FORM³ Original Portfolio Demo｜Deterministic JSON-to-UI &amp; Surgical Patch Engine (Zero Backend LLM Calls)</footer>
+<script src="world_data_en.js"></script><script src="app_en.js"></script>
+</html>

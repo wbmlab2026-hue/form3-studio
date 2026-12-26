@@ -197,3 +197,4 @@ th,td{border:1px solid var(--line);padding:8px}
 .swiss #status.compact tbody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,100px),1fr))}
 .swiss #status.compact tr,.swiss #status.compact td{display:block}
 .swiss #status.compact td:last-child:before{content:"上限 "}
+html[lang="en"] .swiss #status.compact td:last-child:before{content:"MAX "}
