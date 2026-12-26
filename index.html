@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORM³ · 叙事界面工作台</title>
+<link rel="stylesheet" href="styles.css">
+<header class="bar">
+  <strong>FORM<sup>3</sup></strong><span>叙事界面工作台</span>
+  <small>本地运行</small>
+  <button id="undo" title="撤回 Ctrl / ⌘ Z">↶ 撤回</button><button id="redo" title="重做 Ctrl / ⌘ Shift Z">↷ 重做</button>
+</header>
+<main>
+  <div class="canvas">
+    <nav>
+      <b><i></i>实时预览</b>
+      <div class="seg" id="layout"><button data-v="single">紧凑单栏</button><button data-v="dual">双栏仪表</button></div>
+      <div class="seg" id="size"><button data-v="wide"><i class="desktop"></i>桌面</button><button data-v="mobile"><i class="phone"></i>390 × 844</button></div>
+    </nav>
+    <div id="viewport"><article id="page"></article></div>
+  </div>
+  <aside>
+    <section><h2>主题风格 <em>01 / THEME</em></h2>
+      <div id="theme">
+        <button data-v="song"><span>雾<sup>卷</sup></span>宋版志怪</button>
+        <button data-v="swiss"><span>Aa<i></i></span>瑞士档案</button>
+        <button data-v="sonar"><span>⊕</span>深海声呐</button>
+      </div>
+    </section>
+    <section><h2>世界数据 <em>02 / DATA</em></h2>
+      <div id="preset" class="seg"><button data-v="normal">标准剧情</button><button data-v="stress">极值压测</button></div>
+      <details><summary>编辑 JSON <code>{ }</code></summary><textarea id="json" spellcheck="false" aria-label="世界数据 JSON"></textarea><output id="valid"></output></details>
+    </section>
+    <section><h2>局部修改 <em>03 / PATCH</em></h2>
+      <form><input aria-label="局部指令" placeholder="输入指令，如「仅放大对话字号」"><button aria-label="执行指令">↑</button></form>
+      <output id="hint"></output><div id="commands"></div>
+    </section>
+    <section><h2>指纹审计 <em>04 / AUDIT</em></h2>
+      <output id="report" aria-live="polite"></output>
+      <div id="hashes"></div>
+      <button id="test">▷　自测：连续 8 次局部修改 + 2 次撤回</button>
+      <output id="result" aria-live="polite"></output>
+    </section>
+  </aside>
+</main>
+<footer>FORM³ 原创作品集 Demo｜确定性 JSON-to-UI 与局部 Patch 引擎演示（非后台大模型调用）</footer>
+<script src="world_data.js"></script><script src="app.js"></script>
+</html>
